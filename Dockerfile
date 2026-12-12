@@ -1,5 +1,5 @@
 # Exact toolchain, compiler and serving images are scanned independently.
-FROM alpine:3.23@sha256:21f3e19bafab57a9ff7aa9dd571dac72f868370472c10f450cc0416cc1aca553 AS toolchain
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS toolchain
 RUN apk add --no-cache nodejs=24.22.3-r0
 COPY .github/pipeline/build/container/prepare-npm-cli.mjs /opt/lookahead/prepare-npm-cli.mjs
 COPY .github/pipeline/build/container/npm-cli-lock.json /opt/npm/package-lock.json
@@ -33,7 +33,7 @@ COPY --chown=10001:10001 public ./public
 RUN npm run build:protected \
     && node .github/pipeline/build/container/verify-static.mjs dist/lookahead-learning-web/browser
 
-FROM alpine:3.23@sha256:21f3e19bafab57a9ff7aa9dd571dac72f868370472c10f450cc0416cc1aca553 AS runtime
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS runtime
 ARG RELEASE_VERSION=dev
 ARG SOURCE_REVISION=local
 LABEL org.opencontainers.image.version="$RELEASE_VERSION" \
